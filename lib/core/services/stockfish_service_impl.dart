@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:dartz/dartz.dart';
 import 'package:stockfish/stockfish.dart';
 import '../error/failures.dart';
@@ -14,9 +15,37 @@ class StockfishServiceImpl implements StockfishService {
     _stockfish.stdout.listen((line) {
       _outputController.add(line);
     });
+
+    // Wait for the engine to be ready before sending commands
+    await _waitForReady();
+
     // Initialize engine
     _stockfish.stdin = 'uci';
     _stockfish.stdin = 'isready';
+  }
+
+  Future<void> _waitForReady() async {
+    if (_stockfish.state.value == StockfishState.ready) return;
+
+    final completer = Completer<void>();
+    late VoidCallback listener;
+    
+    listener = () {
+      if (_stockfish.state.value == StockfishState.ready) {
+        _stockfish.state.removeListener(listener);
+        completer.complete();
+      }
+    };
+
+    _stockfish.state.addListener(listener);
+    
+    return completer.future.timeout(
+      const Duration(seconds: 5),
+      onTimeout: () {
+        _stockfish.state.removeListener(listener);
+        throw StateError('Stockfish timed out while starting');
+      },
+    );
   }
 
   @override

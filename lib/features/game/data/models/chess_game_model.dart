@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import '../../domain/entities/chess_game.dart';
 import '../../domain/entities/time_control.dart';
 

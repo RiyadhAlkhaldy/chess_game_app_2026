@@ -27,11 +27,7 @@ const ChessGameModelSchema = CollectionSchema(
       name: r'createdAt',
       type: IsarType.dateTime,
     ),
-    r'fen': PropertySchema(
-      id: 2,
-      name: r'fen',
-      type: IsarType.string,
-    ),
+    r'fen': PropertySchema(id: 2, name: r'fen', type: IsarType.string),
     r'incrementSeconds': PropertySchema(
       id: 3,
       name: r'incrementSeconds',
@@ -47,22 +43,15 @@ const ChessGameModelSchema = CollectionSchema(
       name: r'isWhiteTurn',
       type: IsarType.bool,
     ),
-    r'pgn': PropertySchema(
-      id: 6,
-      name: r'pgn',
-      type: IsarType.stringList,
-    ),
+    r'pgn': PropertySchema(id: 6, name: r'pgn', type: IsarType.stringList),
     r'whiteTimeRemaining': PropertySchema(
       id: 7,
       name: r'whiteTimeRemaining',
       type: IsarType.long,
     ),
-    r'winner': PropertySchema(
-      id: 8,
-      name: r'winner',
-      type: IsarType.string,
-    )
+    r'winner': PropertySchema(id: 8, name: r'winner', type: IsarType.string),
   },
+
   estimateSize: _chessGameModelEstimateSize,
   serialize: _chessGameModelSerialize,
   deserialize: _chessGameModelDeserialize,
@@ -71,10 +60,11 @@ const ChessGameModelSchema = CollectionSchema(
   indexes: {},
   links: {},
   embeddedSchemas: {},
+
   getId: _chessGameModelGetId,
   getLinks: _chessGameModelGetLinks,
   attach: _chessGameModelAttach,
-  version: '3.1.0+1',
+  version: '3.3.0',
 );
 
 int _chessGameModelEstimateSize(
@@ -176,7 +166,10 @@ List<IsarLinkBase<dynamic>> _chessGameModelGetLinks(ChessGameModel object) {
 }
 
 void _chessGameModelAttach(
-    IsarCollection<dynamic> col, Id id, ChessGameModel object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ChessGameModel object,
+) {
   object.id = id;
 }
 
@@ -192,17 +185,16 @@ extension ChessGameModelQueryWhereSort
 extension ChessGameModelQueryWhere
     on QueryBuilder<ChessGameModel, ChessGameModel, QWhereClause> {
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterWhereClause> idEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -225,8 +217,9 @@ extension ChessGameModelQueryWhere
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterWhereClause> idGreaterThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -235,8 +228,9 @@ extension ChessGameModelQueryWhere
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterWhereClause> idLessThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -251,12 +245,14 @@ extension ChessGameModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -264,165 +260,162 @@ extension ChessGameModelQueryWhere
 extension ChessGameModelQueryFilter
     on QueryBuilder<ChessGameModel, ChessGameModel, QFilterCondition> {
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      blackTimeRemainingEqualTo(int value) {
+  blackTimeRemainingEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'blackTimeRemaining',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'blackTimeRemaining', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      blackTimeRemainingGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  blackTimeRemainingGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'blackTimeRemaining',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'blackTimeRemaining',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      blackTimeRemainingLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  blackTimeRemainingLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'blackTimeRemaining',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'blackTimeRemaining',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      blackTimeRemainingBetween(
+  blackTimeRemainingBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'blackTimeRemaining',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'blackTimeRemaining',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  fenEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenLessThan(
+  fenGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenBetween(
+  fenLessThan(String value, {bool include = false, bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  fenBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -430,122 +423,122 @@ extension ChessGameModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'fen',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'fen',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  fenStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  fenEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenContains(String value, {bool caseSensitive = true}) {
+  fenContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'fen',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'fen',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenMatches(String pattern, {bool caseSensitive = true}) {
+  fenMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'fen',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'fen',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenIsEmpty() {
+  fenIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'fen',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'fen', value: ''),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      fenIsNotEmpty() {
+  fenIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'fen',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'fen', value: ''),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -556,186 +549,188 @@ extension ChessGameModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      incrementSecondsEqualTo(int value) {
+  incrementSecondsEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'incrementSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'incrementSeconds', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      incrementSecondsGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  incrementSecondsGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'incrementSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'incrementSeconds',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      incrementSecondsLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  incrementSecondsLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'incrementSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'incrementSeconds',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      incrementSecondsBetween(
+  incrementSecondsBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'incrementSeconds',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'incrementSeconds',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      initialSecondsEqualTo(int value) {
+  initialSecondsEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'initialSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'initialSeconds', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      initialSecondsGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  initialSecondsGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'initialSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'initialSeconds',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      initialSecondsLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  initialSecondsLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'initialSeconds',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'initialSeconds',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      initialSecondsBetween(
+  initialSecondsBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'initialSeconds',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'initialSeconds',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      isWhiteTurnEqualTo(bool value) {
+  isWhiteTurnEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isWhiteTurn',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isWhiteTurn', value: value),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  pgnElementEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementLessThan(
+  pgnElementGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementBetween(
+  pgnElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnElementBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -743,298 +738,260 @@ extension ChessGameModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'pgn',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementContains(String value, {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'pgn',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementMatches(String pattern, {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'pgn',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementIsEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'pgn',
-        value: '',
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnElementIsNotEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'pgn',
-        value: '',
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnLengthEqualTo(int length) {
-    return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        length,
-        true,
-        length,
-        true,
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'pgn',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnIsEmpty() {
+  pgnElementStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        0,
-        true,
-        0,
-        true,
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnIsNotEmpty() {
+  pgnElementEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        0,
-        false,
-        999999,
-        true,
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnLengthLessThan(
-    int length, {
-    bool include = false,
-  }) {
+  pgnElementContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        0,
-        true,
-        length,
-        include,
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'pgn',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnLengthGreaterThan(
-    int length, {
-    bool include = false,
-  }) {
+  pgnElementMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        length,
-        include,
-        999999,
-        true,
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'pgn',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      pgnLengthBetween(
+  pgnElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'pgn', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'pgn', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'pgn', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'pgn', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'pgn', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'pgn', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'pgn', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  pgnLengthBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.listLength(
-        r'pgn',
-        lower,
-        includeLower,
-        upper,
-        includeUpper,
+      return query.listLength(r'pgn', lower, includeLower, upper, includeUpper);
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  whiteTimeRemainingEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'whiteTimeRemaining', value: value),
       );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      whiteTimeRemainingEqualTo(int value) {
+  whiteTimeRemainingGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'whiteTimeRemaining',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'whiteTimeRemaining',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      whiteTimeRemainingGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  whiteTimeRemainingLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'whiteTimeRemaining',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'whiteTimeRemaining',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      whiteTimeRemainingLessThan(
-    int value, {
-    bool include = false,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'whiteTimeRemaining',
-        value: value,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      whiteTimeRemainingBetween(
+  whiteTimeRemainingBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'whiteTimeRemaining',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'whiteTimeRemaining',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerIsNull() {
+  winnerIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'winner',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'winner'),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerIsNotNull() {
+  winnerIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'winner',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'winner'),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  winnerEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerGreaterThan(
-    String? value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerLessThan(
+  winnerGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerBetween(
+  winnerLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
+  winnerBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -1042,84 +999,86 @@ extension ChessGameModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'winner',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'winner',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  winnerStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  winnerEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerContains(String value, {bool caseSensitive = true}) {
+  winnerContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'winner',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'winner',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerMatches(String pattern, {bool caseSensitive = true}) {
+  winnerMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'winner',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'winner',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerIsEmpty() {
+  winnerIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'winner',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'winner', value: ''),
+      );
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterFilterCondition>
-      winnerIsNotEmpty() {
+  winnerIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'winner',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'winner', value: ''),
+      );
     });
   }
 }
@@ -1133,14 +1092,14 @@ extension ChessGameModelQueryLinks
 extension ChessGameModelQuerySortBy
     on QueryBuilder<ChessGameModel, ChessGameModel, QSortBy> {
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByBlackTimeRemaining() {
+  sortByBlackTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blackTimeRemaining', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByBlackTimeRemainingDesc() {
+  sortByBlackTimeRemainingDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blackTimeRemaining', Sort.desc);
     });
@@ -1153,7 +1112,7 @@ extension ChessGameModelQuerySortBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
@@ -1172,56 +1131,56 @@ extension ChessGameModelQuerySortBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByIncrementSeconds() {
+  sortByIncrementSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'incrementSeconds', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByIncrementSecondsDesc() {
+  sortByIncrementSecondsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'incrementSeconds', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByInitialSeconds() {
+  sortByInitialSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialSeconds', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByInitialSecondsDesc() {
+  sortByInitialSecondsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialSeconds', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByIsWhiteTurn() {
+  sortByIsWhiteTurn() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isWhiteTurn', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByIsWhiteTurnDesc() {
+  sortByIsWhiteTurnDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isWhiteTurn', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByWhiteTimeRemaining() {
+  sortByWhiteTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'whiteTimeRemaining', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByWhiteTimeRemainingDesc() {
+  sortByWhiteTimeRemainingDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'whiteTimeRemaining', Sort.desc);
     });
@@ -1234,7 +1193,7 @@ extension ChessGameModelQuerySortBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      sortByWinnerDesc() {
+  sortByWinnerDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'winner', Sort.desc);
     });
@@ -1244,14 +1203,14 @@ extension ChessGameModelQuerySortBy
 extension ChessGameModelQuerySortThenBy
     on QueryBuilder<ChessGameModel, ChessGameModel, QSortThenBy> {
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByBlackTimeRemaining() {
+  thenByBlackTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blackTimeRemaining', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByBlackTimeRemainingDesc() {
+  thenByBlackTimeRemainingDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blackTimeRemaining', Sort.desc);
     });
@@ -1264,7 +1223,7 @@ extension ChessGameModelQuerySortThenBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
@@ -1295,56 +1254,56 @@ extension ChessGameModelQuerySortThenBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByIncrementSeconds() {
+  thenByIncrementSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'incrementSeconds', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByIncrementSecondsDesc() {
+  thenByIncrementSecondsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'incrementSeconds', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByInitialSeconds() {
+  thenByInitialSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialSeconds', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByInitialSecondsDesc() {
+  thenByInitialSecondsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'initialSeconds', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByIsWhiteTurn() {
+  thenByIsWhiteTurn() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isWhiteTurn', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByIsWhiteTurnDesc() {
+  thenByIsWhiteTurnDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isWhiteTurn', Sort.desc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByWhiteTimeRemaining() {
+  thenByWhiteTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'whiteTimeRemaining', Sort.asc);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByWhiteTimeRemainingDesc() {
+  thenByWhiteTimeRemainingDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'whiteTimeRemaining', Sort.desc);
     });
@@ -1357,7 +1316,7 @@ extension ChessGameModelQuerySortThenBy
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QAfterSortBy>
-      thenByWinnerDesc() {
+  thenByWinnerDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'winner', Sort.desc);
     });
@@ -1367,42 +1326,43 @@ extension ChessGameModelQuerySortThenBy
 extension ChessGameModelQueryWhereDistinct
     on QueryBuilder<ChessGameModel, ChessGameModel, QDistinct> {
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByBlackTimeRemaining() {
+  distinctByBlackTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'blackTimeRemaining');
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
-  QueryBuilder<ChessGameModel, ChessGameModel, QDistinct> distinctByFen(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ChessGameModel, ChessGameModel, QDistinct> distinctByFen({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'fen', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByIncrementSeconds() {
+  distinctByIncrementSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'incrementSeconds');
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByInitialSeconds() {
+  distinctByInitialSeconds() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'initialSeconds');
     });
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByIsWhiteTurn() {
+  distinctByIsWhiteTurn() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isWhiteTurn');
     });
@@ -1415,14 +1375,15 @@ extension ChessGameModelQueryWhereDistinct
   }
 
   QueryBuilder<ChessGameModel, ChessGameModel, QDistinct>
-      distinctByWhiteTimeRemaining() {
+  distinctByWhiteTimeRemaining() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'whiteTimeRemaining');
     });
   }
 
-  QueryBuilder<ChessGameModel, ChessGameModel, QDistinct> distinctByWinner(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ChessGameModel, ChessGameModel, QDistinct> distinctByWinner({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'winner', caseSensitive: caseSensitive);
     });
@@ -1438,7 +1399,7 @@ extension ChessGameModelQueryProperty
   }
 
   QueryBuilder<ChessGameModel, int, QQueryOperations>
-      blackTimeRemainingProperty() {
+  blackTimeRemainingProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'blackTimeRemaining');
     });
@@ -1457,7 +1418,7 @@ extension ChessGameModelQueryProperty
   }
 
   QueryBuilder<ChessGameModel, int, QQueryOperations>
-      incrementSecondsProperty() {
+  incrementSecondsProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'incrementSeconds');
     });
@@ -1482,7 +1443,7 @@ extension ChessGameModelQueryProperty
   }
 
   QueryBuilder<ChessGameModel, int, QQueryOperations>
-      whiteTimeRemainingProperty() {
+  whiteTimeRemainingProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'whiteTimeRemaining');
     });

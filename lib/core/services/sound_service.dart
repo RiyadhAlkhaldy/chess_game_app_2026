@@ -25,7 +25,11 @@ class SoundService {
   }
 
   static Future<void> playMoveSound(dc.Move move, dc.Chess prevChess) async {
-    final path = getSoundPath(move, prevChess);
-    await _player.play(AssetSource('sounds/$path'));
+    try {
+      final path = getSoundPath(move, prevChess);
+      await _player.play(AssetSource('sounds/$path'));
+    } catch (e) {
+      // Ignore sound errors if assets are missing
+    }
   }
 }
